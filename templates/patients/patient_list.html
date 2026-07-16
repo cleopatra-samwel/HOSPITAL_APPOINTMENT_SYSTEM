@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Patients | Hospital Appointment System</title>
+</head>
+<body>
+    <h1>Registered Patients</h1>
+    <ul>
+        {% for patient in patients %}
+            <li>{{ patient.first_name }} {{ patient.last_name }} - {{ patient.phone_number }}</li>
+        {% empty %}
+            <li>No patients registered yet.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

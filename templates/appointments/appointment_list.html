@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Appointments | Hospital Appointment System</title>
+</head>
+<body>
+    <h1>Appointments</h1>
+    <table border="1" cellpadding="6">
+        <tr>
+            <th>Patient</th>
+            <th>Doctor</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+        </tr>
+        {% for appt in appointments %}
+        <tr>
+            <td>{{ appt.patient }}</td>
+            <td>{{ appt.doctor }}</td>
+            <td>{{ appt.appointment_date }}</td>
+            <td>{{ appt.appointment_time }}</td>
+            <td>{{ appt.get_status_display }}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">No appointments booked yet.</td></tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
